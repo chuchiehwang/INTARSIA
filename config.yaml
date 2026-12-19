@@ -1,0 +1,254 @@
+data_dir: Datasets
+
+defaults:
+  device: cuda:0
+  representation: projected
+  clustering: mclust
+  refinement: false
+
+  decoder_heads: 4
+  decoder_hidden: 1024
+  gat_heads: 4
+  gat_hidden: 512
+  gene_weight: 0.5
+  num_hidden: 64
+  num_proj_hidden: 64
+  pca_components: 64
+  prior_mix_gamma: 0.2
+  prior_temperature: 6.994875
+  slice_embedding_dim: 4
+  uni_weight: 0.5
+
+  activation_checkpointing: true
+  coefficient_reconstruction: 1.0
+  drop_feature_rate_1: 0.1
+  drop_feature_rate_2: 0.2
+  epochs: 1000
+  intra_enabled: true
+  intra_warmup_epochs: 250
+  learning_rate: 0.001
+  tau: 24.0
+  weight_decay: 1.0e-05
+
+  mnn_enabled: true
+  mnn_k: 100
+  mnn_margin: 1.5
+  mnn_pretrain_epochs: 250
+  mnn_refresh_interval: 100
+  mnn_triplet_weight: 1.0
+
+  forward_seed_base: 64320000
+  mnn_random_seed: 666
+  negative_random_seed: 12345
+  pca_random_state: 42
+  seed: 12345
+  view_seed_base: 12345000
+
+  print_every: 100
+
+01_DLPFC_Donor1:
+  adapter: dlpfc
+  refinement: true
+  dataset_path: DLPFC
+  slices: ['151507', '151508', '151509', '151510']
+  hvg: 5000
+  knn: 12
+  num_clusters: 7
+  uni_barcode_filename: image_barcodes_UNI2h.npy
+  uni_embedding_filename: embeddings_UNI2h.npy
+
+02_DLPFC_Donor2:
+  adapter: dlpfc
+  refinement: true
+  dataset_path: DLPFC
+  slices: ['151669', '151670', '151671', '151672']
+  hvg: 5000
+  knn: 12
+  num_clusters: 5
+  uni_barcode_filename: image_barcodes_UNI2h.npy
+  uni_embedding_filename: embeddings_UNI2h.npy
+
+03_DLPFC_Donor3:
+  adapter: dlpfc
+  refinement: true
+  dataset_path: DLPFC
+  slices: ['151673', '151674', '151675', '151676']
+  hvg: 5000
+  knn: 12
+  num_clusters: 7
+  uni_barcode_filename: image_barcodes_UNI2h.npy
+  uni_embedding_filename: embeddings_UNI2h.npy
+
+04_DLPFC_All12:
+  adapter: dlpfc
+  refinement: true
+  dataset_path: DLPFC
+  slices: ['151507', '151508', '151509', '151510', '151669', '151670', '151671', '151672', '151673',
+    '151674', '151675', '151676']
+  hvg: 5000
+  knn: 12
+  num_clusters: 7
+  uni_barcode_filename: image_barcodes_UNI2h.npy
+  uni_embedding_filename: embeddings_UNI2h.npy
+
+05_BaristaSeq:
+  adapter: multitech
+  dataset_name: BaristaSeq
+  dataset_path: BaristaSeq
+  slices: [Slice_1, Slice_2, Slice_3]
+  slice_files:
+    Slice_1: Slice_1_removed.h5ad
+    Slice_2: Slice_2_removed.h5ad
+    Slice_3: Slice_3_removed.h5ad
+  ground_truth_field: Region
+  hvg: 79
+  knn: 17
+  num_clusters: 6
+  coefficient_reconstruction: 0.5
+  intra_warmup_epochs: 500
+  learning_rate: 0.0005
+  mnn_margin: 1.0
+  mnn_pretrain_epochs: 500
+  mnn_triplet_weight: 0.25
+  prior_mix_gamma: 0.0
+
+06_StereoSeq_E9p5:
+  adapter: multitech
+  dataset_name: MouseEmbryo E9.5 Stereo-seq
+  dataset_path: MouseEmbryo_Stereoseq/mouse_E9.5
+  slices: [E9.5_E2S1, E9.5_E2S2, E9.5_E2S3, E9.5_E2S4]
+  slice_files:
+    E9.5_E2S1: E9.5_E2S1.MOSTA.h5ad
+    E9.5_E2S2: E9.5_E2S2.MOSTA.h5ad
+    E9.5_E2S3: E9.5_E2S3.MOSTA.h5ad
+    E9.5_E2S4: E9.5_E2S4.MOSTA.h5ad
+  expression_layer: count
+  ground_truth_field: annotation
+  hvg: 10000
+  knn: 7
+  num_clusters: 16
+  coefficient_reconstruction: 0.5
+  intra_warmup_epochs: 500
+  learning_rate: 0.00075
+  mnn_margin: 1.0
+  mnn_pretrain_epochs: 500
+  mnn_triplet_weight: 0.5
+  prior_mix_gamma: 0.0
+
+07_MERFISH:
+  adapter: merfish
+  dataset_path: MERFISH_Animal1
+  slices: ['-0.09', '-0.14', '-0.19']
+  hvg: 155
+  knn: 10
+  num_clusters: 8
+  coefficient_reconstruction: 0.5
+  drop_feature_rate_1: 0.0
+  drop_feature_rate_2: 0.0
+  intra_warmup_epochs: 500
+  learning_rate: 0.0005
+  mnn_margin: 1.0
+  mnn_pretrain_epochs: 500
+  mnn_triplet_weight: 0.5
+  prior_mix_gamma: 0.0
+
+08_STARmap:
+  adapter: multitech
+  dataset_name: STARmap
+  dataset_path: STARmap
+  slices: [BZ5, BZ9, BZ14]
+  slice_files:
+    BZ14: 20180424_BZ14_control.h5ad
+    BZ5: 20180417_BZ5_control.h5ad
+    BZ9: 20180419_BZ9_control.h5ad
+  ground_truth_field: Region
+  hvg: 166
+  knn: 25
+  num_clusters: 4
+  coefficient_reconstruction: 0.5
+  intra_warmup_epochs: 500
+  learning_rate: 0.0003
+  mnn_margin: 1.0
+  mnn_pretrain_epochs: 500
+  mnn_triplet_weight: 0.5
+  prior_mix_gamma: 0.0
+
+09_MouseBrain:
+  adapter: mousebrain
+  representation: encoder
+  dataset_path: mousebrain
+  slices: [anterior, posterior, coronal]
+  hvg: 5000
+  knn: 5
+  num_clusters: 36
+  uni_barcode_filename: image_barcodes_UNI2h.npy
+  uni_embedding_filename: embeddings_UNI2h.npy
+  mnn_negative_max_gap_fraction: 1.0
+  mnn_negative_min_gap_fraction: 0.2
+  coefficient_reconstruction: 0.5
+  intra_warmup_epochs: 500
+  learning_rate: 0.0005
+  mnn_margin: 0.5
+  mnn_pretrain_epochs: 500
+  mnn_triplet_weight: 0.25
+
+10_MouseEmbryo_5Stages:
+  adapter: embryo
+  clustering: mclust_fixed_seed
+  data_root: MouseEmbryo_Stereoseq
+  prepared_path: prepared/mosta
+  slices: [E14.5_E1S1, E13.5_E1S3, E12.5_E1S1, E11.5_E1S1, E10.5_E2S1]
+  hvg: 2366
+  knn: 8
+  num_clusters: 40
+  mnn_negative_max_gap_fraction: 1.0
+  mnn_negative_min_gap_fraction: 0.2
+  mnn_num_threads: 1
+  mnn_slice_pairs: [[0, 1], [1, 2], [2, 3], [3, 4]]
+  coefficient_reconstruction: 0.5
+  intra_warmup_epochs: 500
+  learning_rate: 0.0005
+  mnn_k: 50
+  mnn_margin: 1.0
+  mnn_pretrain_epochs: 500
+  mnn_triplet_weight: 0.5
+  prior_mix_gamma: 0.0
+
+11_Xenium_BreastCancer:
+  adapter: xenium
+  clustering: mclust_fixed_seed
+  data_root: Xenium_BC
+  prepared_path: prepared/xenium
+  slices: [Sample1_replicate1, Sample1_replicate2]
+  num_clusters: 15
+  coefficient_reconstruction: 0.8
+  decoder_hidden: 512
+  forward_seed_base: 1234500017
+  intra_warmup_epochs: 500
+  learning_rate: 0.0005
+  mnn_margin: 1.0
+  mnn_pretrain_epochs: 500
+  print_every: 20
+  prior_mix_gamma: 0.0
+  view_seed_base: 1234500031
+
+12_VisiumHD_CRC:
+  adapter: visium_hd
+  clustering: mclust_fixed_seed
+  data_root: CRCdata
+  prepared_path: prepared/visium_hd
+  slices: [P1CRC, P2CRC, P5CRC]
+  num_clusters: 20
+  uni_barcode_filename: image_barcodes_UNI2h_3p5x.npy
+  uni_embedding_filename: embeddings_UNI2h_3p5x.npy
+  coefficient_reconstruction: 0.8
+  decoder_heads: 1
+  decoder_hidden: 512
+  forward_seed_base: 1234500017
+  gat_heads: 1
+  intra_warmup_epochs: 500
+  learning_rate: 0.0005
+  mnn_enabled: false
+  pca_random_state: 12345
+  print_every: 10
+  view_seed_base: 1234500031
